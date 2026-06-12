@@ -1,0 +1,3 @@
+[2026-06-12T00:11:18.072Z] GET http://localhost:4173/ → 200 (4ms, 4450B)
+[2026-06-12T00:11:18.080Z] GET http://localhost:4173/assets/index-bLL5h0Jj.js → 200 (31ms, 1555590B)
+[2026-06-12T00:11:18.081Z] GET http://localhost:4173/assets/index-ClfDATAp.css → 200 (1ms, 7575B)

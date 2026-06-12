@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Train Defense — a 2D side-scrolling tower defense game. Protect the train, survive the waves, defeat the Armoured War Rig." />
+  <title>Train Defense</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="game-container"></div>
+    <div id="ui-root">
+
+      <!-- Top HUD bar -->
+      <div id="hud-top" class="hidden">
+        <div class="hud-item" title="Money">💰 <span id="hud-money">0</span></div>
+        <div class="hud-item" title="Score">⭐ <span id="hud-score">0</span></div>
+        <div class="hud-item" title="Wave">🌊 <span id="hud-wave">–</span></div>
+        <div class="hud-item" title="Train speed">🚂 <span id="hud-speed">0</span><span class="hud-unit"> km/h</span></div>
+        <div class="hud-item" title="Engine health">⚙️ <span id="hud-engine">100%</span></div>
+        <div class="hud-item hud-selected" title="Selection">🎯 <span id="hud-selected">–</span></div>
+      </div>
+
+      <!-- Boss health bar -->
+      <div id="boss-bar-wrap" class="hidden">
+        <div id="boss-bar-label">☠ ARMOURED WAR RIG ☠</div>
+        <div id="boss-bar"><div id="boss-bar-fill"></div></div>
+      </div>
+
+      <button id="btn-pause" class="hidden" title="Pause (P)">⏸</button>
+
+      <!-- Center messages -->
+      <div id="message-banner" class="hidden"></div>
+      <div id="boss-warning" class="hidden">⚠ ARMOURED WAR RIG INCOMING ⚠</div>
+      <div id="target-hint" class="hidden">☄ Tap a location to call the artillery strike ☄</div>
+
+      <!-- Ability bar -->
+      <div id="abilities" class="hidden"></div>
+
+      <!-- Start wave button -->
+      <button id="btn-start-wave" class="hidden">▶ Start Wave 1</button>
+
+      <!-- Build panel -->
+      <div id="build-panel" class="panel hidden">
+        <div class="panel-head"><span id="build-title">Build Module</span><button class="btn-close" data-close>✕</button></div>
+        <div id="build-list"></div>
+      </div>
+
+      <!-- Module panel -->
+      <div id="module-panel" class="panel hidden">
+        <div class="panel-head"><span id="module-title">Module</span><button class="btn-close" data-close>✕</button></div>
+        <div id="module-stats" class="stats-grid"></div>
+        <div class="panel-buttons">
+          <button id="btn-upgrade" class="btn-good">Upgrade</button>
+          <button id="btn-target-mode">Target: First</button>
+          <button id="btn-sell" class="btn-bad">Sell</button>
+        </div>
+      </div>
+
+      <!-- Car panel -->
+      <div id="car-panel" class="panel hidden">
+        <div class="panel-head"><span id="car-title">Car</span><button class="btn-close" data-close>✕</button></div>
+        <div id="car-stats" class="stats-grid"></div>
+        <div class="panel-buttons">
+          <button id="btn-repair-car" class="btn-good">Repair</button>
+        </div>
+      </div>
+
+      <!-- Pause overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <h1>⏸ PAUSED</h1>
+        <button id="btn-resume">▶ Resume</button>
+        <button id="btn-pause-restart">↻ Restart Mission</button>
+        <button id="btn-pause-menu">🏠 Main Menu</button>
+      </div>
+
+      <!-- End screen overlay -->
+      <div id="end-overlay" class="overlay hidden">
+        <h1 id="end-title">Victory</h1>
+        <div id="end-stats"></div>
+        <button id="btn-restart">↻ Restart Mission</button>
+        <button id="btn-end-menu">🏠 Main Menu</button>
+      </div>
+
+      <!-- Main menu -->
+      <div id="menu-screen" class="overlay">
+        <h1 class="game-title">🚂 TRAIN DEFENSE</h1>
+        <p class="tagline">Guard the convoy through the wasteland.<br/>Survive 10 waves. Destroy the Armoured War Rig.</p>
+        <div id="menu-best">Best score: 0</div>
+        <button id="btn-start-game" class="btn-big">▶ Start Mission</button>
+        <button id="btn-mute">🔊 Sound: On</button>
+        <div class="menu-help">
+          Tap a roof slot to build a weapon · Tap a car to repair it<br/>
+          Abilities: buttons or keys 1–4 · Pause: P
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
